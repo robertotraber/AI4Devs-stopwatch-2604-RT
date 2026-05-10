@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online-Stopwatch</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-arrows" aria-hidden="true">
+      <svg class="mini-arrow up" viewBox="0 0 60 80"><polygon points="30,2 58,40 44,40 44,78 16,78 16,40 2,40" /></svg>
+      <svg class="mini-arrow down" viewBox="0 0 60 80"><polygon points="30,78 58,40 44,40 44,2 16,2 16,40 2,40" /></svg>
+    </div>
+    <h1>Online-Stopwatch</h1>
+  </header>
+
+  <main id="app">
+    <!-- ========== HOME ========== -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="url-banner">www.online-stopwatch.com</div>
+        <div class="home-options">
+          <button class="home-option" data-go="stopwatch" aria-label="Open stopwatch">
+            <span class="home-label">Stopwatch</span>
+            <svg class="big-arrow up" viewBox="0 0 200 280" aria-hidden="true">
+              <polygon points="100,10 195,135 150,135 150,270 50,270 50,135 5,135"/>
+            </svg>
+          </button>
+          <div class="vdivider"></div>
+          <button class="home-option" data-go="countdown" aria-label="Open countdown">
+            <span class="home-label">Countdown</span>
+            <svg class="big-arrow down" viewBox="0 0 200 280" aria-hidden="true">
+              <polygon points="100,270 195,145 150,145 150,10 50,10 50,145 5,145"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STOPWATCH ========== -->
+    <section id="view-stopwatch" class="view">
+      <div class="card">
+        <div class="url-banner">www.online-stopwatch.com</div>
+
+        <div class="display">
+          <span id="sw-time" class="time">00:00:00</span>
+          <span id="sw-ms" class="ms">000</span>
+        </div>
+
+        <div class="controls two">
+          <button id="sw-primary" class="btn btn-start">Start</button>
+          <button id="sw-clear" class="btn btn-clear">Clear</button>
+        </div>
+
+        <button class="btn-back" data-go="home"><span class="back-arrow">⬅</span> Back</button>
+      </div>
+    </section>
+
+    <!-- ========== COUNTDOWN ========== -->
+    <section id="view-countdown" class="view">
+      <div class="card">
+        <div class="url-banner">www.online-stopwatch.com</div>
+
+        <div id="cd-display" class="display">
+          <span id="cd-time" class="time">00:00:00</span>
+          <span id="cd-ms" class="ms">000</span>
+        </div>
+
+        <!-- Setup keypad -->
+        <div id="cd-keypad" class="keypad">
+          <button class="btn btn-num" data-digit="5">5</button>
+          <button class="btn btn-num" data-digit="6">6</button>
+          <button class="btn btn-num" data-digit="7">7</button>
+          <button class="btn btn-num" data-digit="8">8</button>
+          <button class="btn btn-num" data-digit="9">9</button>
+          <button id="cd-set" class="btn btn-num">Set</button>
+          <button class="btn btn-num" data-digit="0">0</button>
+          <button class="btn btn-num" data-digit="1">1</button>
+          <button class="btn btn-num" data-digit="2">2</button>
+          <button class="btn btn-num" data-digit="3">3</button>
+          <button class="btn btn-num" data-digit="4">4</button>
+          <button id="cd-keypad-clear" class="btn btn-keypad-clear">Clear</button>
+        </div>
+
+        <!-- Run controls -->
+        <div id="cd-controls" class="controls two hidden">
+          <button id="cd-primary" class="btn btn-start">Start</button>
+          <button id="cd-clear" class="btn btn-clear">Clear</button>
+        </div>
+
+        <button class="btn-back" data-go="home"><span class="back-arrow">⬅</span> Back</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
